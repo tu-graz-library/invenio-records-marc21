@@ -1,0 +1,55 @@
+{
+	"ui": {
+		"metadata": {
+			"languages": ["eng"],
+			"authors": [{
+                "1": ["92mhbdp94"],
+                "2": ["0000-9001-1825-0097"],
+                "4": ["aut"],
+                "a": ["Williams, Adam"],
+                "u": ["University of Ipsumville"]
+                },
+                {
+                "1": ["92mhbdp94"],
+                "2": ["0000-9002-1825-0097"],
+                "4": ["aut"],
+                "a": ["Huxley, Karl"],
+                "u": ["University of Ipsumville"]
+                },
+                {
+                "1": ["92mhbdp94"],
+                "2": ["0000-9003-1825-0097"],
+                "4": ["edt"],
+                "a": ["Meyers, Bernadette"],
+                "u": ["University of Ipsumville"]
+                },
+                {
+                "1": ["92mhbdp94"],
+                "2": ["0000-9004-1825-0097"],
+                "a": ["Simon, James"],
+                "u": ["University of Ipsumville"]
+                }
+            ],
+			"titles": ["The Core Architecture",":","Building the Systems of Tomorrow"],
+			"copyright": ["Ipsumville", "University of Ipsumville Publishing", "2026"],
+			"content": ["Example industry word baseline definition parameter structure network interface. Development standard framework optimization protocols benchmark systemic operational infrastructure. Variable input data stream feedback validation modular deployment algorithm. Integration standard dynamic structural analysis network capacity optimization matrix. Distributed computing pipeline efficiency evaluation criterion threshold methodology standard."],
+			"description": "",
+			"notes": [],
+			"resource_type": "Monografie",
+			"published": "2026",
+			"publisher": "University of Ipsumville Publishing",
+			"license": {"url": "https://creativecommons.org/licenses/by/4.0/deed.en", "short": "CC BY 4.0"},
+			"youtube": "",
+			"isbn": "878-3-16-148410-0",
+			"terms_of_use": "",
+			"included_in": "",
+			"version": "",
+			"version_information": "",
+			"coordinates": [],
+			"scale": [],
+			"series_volume": "Advances in Core Architecture, 123",
+			"keywords": ["Future Technology", "Core Architecture"],
+			"alternate_title": ""
+		}
+    }
+}

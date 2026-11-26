@@ -1,0 +1,32 @@
+{#
+    SPDX-FileCopyrightText: 2026 Graz University of Technology.
+    SPDX-License-Identifier: MIT
+#}
+<div class="ui grid middle aligned">
+    <div class="two column row">
+        <div class="left floated left aligned column">
+            <div class="twelve wide column">
+                <span class="ui"
+                      title="{{ _("Published date") }}">{{ _("Published") }} {{ metadata.published }}</span>
+                {%- if  metadata.version_information %}
+                    <span class="label text-muted">| {{ metadata.version_information }}</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="right floated right aligned column">
+            {% if metadata.resource_type %}
+                <span class="ui label small neutral"
+                      title="{{ _("Resource type") }}">{{ metadata.resource_type }}</span>
+            {% endif %}
+            <span class="ui label small access-status {{ record.ui.access_status.id }}"
+                  title="{{ _("Access status") }}"
+                  data-tooltip="{{ record.ui.access_status.description_l10n }}"
+                  data-inverted="">
+                {% if record.ui.access_status.icon %}
+                    <i class="icon {{ record.ui.access_status.icon }}"></i>
+                {% endif %}
+                {{ record.ui.access_status.title_l10n }}
+            </span>
+        </div>
+    </div>
+</div>

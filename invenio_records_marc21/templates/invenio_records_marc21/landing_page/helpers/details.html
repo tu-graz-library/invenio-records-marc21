@@ -1,40 +1,32 @@
 {#
-SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
-SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
+  SPDX-License-Identifier: MIT
 #}
-{%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_personal_name, show_thesis_information, show_title, show_physical_description, show_description, show_published, show_publisher, show_language, show_resource_type, show_license, show_youtube, show_publisher_doi, show_terms_of_use, show_included_in, show_version_of_record %}
-{%- from "invenio_records_marc21/landing_page/macros/doi.html" import show_doi %}
+{%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_license, show_youtube, show_terms_of_use, show_included_in, show_coordinates, show_series, show_keywords, show_alternate_title %}
+{%- set doi = record.pids.get('doi', {}).get('identifier') %}
+{% if doi %}
+    <section class="ui segment rdm-sidebar">
+        {%- include "invenio_app_rdm/records/details/doi.html" %}
+    </section>
+{% endif %}
 <section class="ui segment rdm-sidebar">
-  <h2 class="ui small header">{{ _("Details") }}</h2>
-  <div class="ui list">
-    {%- set doi = record.pids.get('doi', {}).get('identifier') %}
-    {% if doi %}
-      {{ show_doi(doi, record) }}
-    {% endif %}
-    {#
-    TODO: this should not be here. publ is defined in
-    invenio-workflows-tugraz. this whole details.html file should live there
-    #}
-    {%- set doi = record.pids.get('publ', {}).get('identifier') %}
-    {% if doi %}
-      {{ show_doi(doi, record) }}
-    {% endif %}
-    {{ show_personal_name(metadata) }}
-    {{ show_title(metadata) }}
-    {#
-    {{ show_physical_description(metadata) }}
-    {{ show_thesis_information(metadata) }}
-    {{ show_description(metadata) }}
-    #}
-    {{ show_resource_type(metadata) }}
-    {{ show_publisher(metadata) }}
-    {{ show_published(metadata) }}
-    {{ show_publisher_doi(metadata) }}
-    {{ show_language(metadata) }}
-    {{ show_license(metadata) }}
-    {{ show_youtube(metadata) }}
-    {{ show_terms_of_use(metadata) }}
-    {{ show_included_in(metadata) }}
-    {{ show_version_of_record(metadata) }}
-  </div>
+    <div class="ui accordion rel-mt-1 left">
+        <div class="title trigger" tabindex="0">
+            <i class="caret right icon" aria-hidden="true"></i>
+            <span data-open-text="{{ _("Show more details") }}"
+                  data-close-text="{{ _("Show less details") }}">{{ _("Show additional bibliographic data") }}</span>
+        </div>
+        <div class="content">
+            <div class="ui list">
+                {{ show_license(metadata) }}
+                {{ show_coordinates(metadata) }}
+                {{ show_series(metadata) }}
+                {{ show_keywords(metadata) }}
+                {{ show_alternate_title(metadata) }}
+                {{ show_youtube(metadata) }}
+                {{ show_terms_of_use(metadata) }}
+                {{ show_included_in(metadata) }}
+            </div>
+        </div>
+    </div>
 </section>

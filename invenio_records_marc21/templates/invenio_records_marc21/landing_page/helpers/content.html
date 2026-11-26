@@ -1,0 +1,20 @@
+{#
+    SPDX-FileCopyrightText: 2026 Graz University of Technology.
+    SPDX-License-Identifier: MIT
+#}
+{% if metadata.get('content') %}
+    <div class="ui accordion rel-mt-1 left">
+        <div class="title trigger" tabindex="0">
+            <i class="caret right icon" aria-hidden="true"></i>
+            <span data-open-text="{{ _("Show content") }}"
+                data-close-text="{{ _("Hide content") }}">{{ _("Show content") }}</span>
+        </div>
+        <div class="content">
+        <div class="ui list">
+                {% for content in metadata.get('content') %}
+                <p>{{ content }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endif %}
