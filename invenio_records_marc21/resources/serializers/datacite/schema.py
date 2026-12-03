@@ -5,57 +5,41 @@
 
 """DataCite based Schema for Invenio RDM Records."""
 
-import inspect
 from collections.abc import Callable
 from functools import wraps
-from typing import Any, Concatenate, overload
+from typing import Any, Concatenate
 
 from flask import current_app
 from marshmallow import Schema, missing
 from marshmallow.fields import Constant, Field, Method
-from marshmallow.utils import _Missing
+
+try:
+    # marshmallow < 4.0
+    from marshmallow.utils import _Missing
+except ImportError:
+    # marshmallow >= 4.0
+    from marshmallow.constants import _Missing
+
 
 from invenio_records_marc21.services.record import Marc21Metadata
 
 
-@overload
 def metadata[SelfT, **P, T](
     f: Callable[Concatenate[SelfT, Marc21Metadata, P], T],
-) -> Callable[Concatenate[SelfT, dict, P], T]:
-    """Metadata-decorator for the "get_..."-methods inside Marc21DataCite43Schema."""
-
-
-@overload
-def metadata[SelfT, A, **P, T](
-    f: Callable[Concatenate[SelfT, A, Marc21Metadata, P], T],
-) -> Callable[Concatenate[SelfT, A, dict, P], T]:
-    """Metadata-decorator for the "serialize"-methods inside CreatorField and ContributorField."""
-
-
-def metadata(f: Callable[..., Any]) -> Callable[..., Any]:
+) -> Callable[Concatenate[SelfT, dict[str, object], P], T]:
     """Decorator to fetch metadata as Marc21Metadata."""
-    signature = inspect.signature(f)
 
     @wraps(f)
-    def inner(*args: Any, **kwargs: Any) -> Any:
-        bound = signature.bind(*args, **kwargs)
-
-        obj = bound.arguments["obj"]
-        bound.arguments["obj"] = Marc21Metadata(json=obj["metadata"])
-
-        return f(*bound.args, **bound.kwargs)
+    def inner(
+        self: SelfT,
+        obj: dict[str, object],
+        /,
+        *args: P.args,
+        **kwargs: P.kwargs,
+    ) -> T:
+        return f(self, Marc21Metadata(json=obj["metadata"]), *args, **kwargs)
 
     return inner
-
-
-def get_scheme_datacite(
-    scheme: dict,
-    config_name: str,
-    default: str | None = None,
-) -> str:
-    """Returns the datacite equivalent of a scheme."""
-    config_item = current_app.config[config_name]
-    return config_item.get(scheme, {}).get("datacite", default)
 
 
 class PersonSchema43(Schema):
@@ -113,126 +97,119 @@ class PersonSchema43(Schema):
         return kind_of_contribution.get(contribution_type, "Other")
 
 
-def load_persons_from_marc21(
-    obj: Marc21Metadata,
-    field_number: str,
-    default_contribution: str | None = None,
-    include_contribution: str | None = None,
-    exclude_contribution: str | None = None,
-    consider_contribution: int | None = None,
-) -> list[dict]:
-    """Load persons from a marc21 field considering include_/exclude_contributions."""
-    loaded_persons = []
-
-    person_fields = obj.get_fields(*field_number.split("."))
-
-    for person in person_fields[1]:
-
-        base_person = person.to_obj()
-
-        contributions = [
-            v.strip() for v in (person.get("4") or default_contribution or "").split()
-        ]
-
-        if consider_contribution is not None:
-            contributions = [contributions[consider_contribution]]
-
-        for contribution in contributions:
-
-            if include_contribution and contribution != include_contribution:
-                continue
-
-            if exclude_contribution and contribution == exclude_contribution:
-                continue
-
-            base_person["subfields"]["4"] = [contribution]
-            loaded_persons.append(base_person)
-
-    return loaded_persons
-
-
-class CreatorField(Field):
-    """Class to extract creators from metadata."""
+class PersonMixin:
+    """Person Mixin."""
 
     @metadata
-    def serialize(
+    def load_persons_from_marc21(
         self,
-        attr: str,
         obj: Marc21Metadata,
-        accessor: Callable[[Any, str, Any], Any] | None,
-        **kwargs,
-    ) -> list:
+        field_number: str,
+        default_contribution: str | None = None,
+        include_contribution: str | None = None,
+        exclude_contribution: str | None = None,
+        consider_contribution: int | None = None,
+    ) -> list[dict]:
+        """Load persons from a marc21 field considering include_/exclude_contributions."""
+        loaded_persons = []
+
+        person_fields = obj.get_fields(*field_number.split("."))
+
+        for person in person_fields[1]:
+
+            base_person = person.to_obj()
+
+            contributions = [
+                v.strip()
+                for v in (person.get("4") or default_contribution or "").split()
+            ]
+
+            if consider_contribution is not None:
+                contributions = [contributions[consider_contribution]]
+
+            for contribution in contributions:
+
+                if include_contribution and contribution != include_contribution:
+                    continue
+
+                if exclude_contribution and contribution == exclude_contribution:
+                    continue
+
+                base_person["subfields"]["4"] = [contribution]
+                loaded_persons.append(base_person)
+
+        return loaded_persons
+
+
+class CreatorField(Field, PersonMixin):
+    """Class to extract creators from metadata."""
+
+    _CHECK_ATTRIBUTE = False
+
+    def _serialize(
+        self,
+        _: None,  # value is None since  _CHECK_ATTRIBUTE == False
+        attr: str | None,  # noqa: ARG002
+        obj: dict,
+        **__: dict,
+    ) -> list | _Missing:
         """Generate a list of creators."""
-        creators_marc21 = load_persons_from_marc21(
-            obj=obj,
+        main_entry_personal_names = self.load_persons_from_marc21(
+            obj,
             field_number="100.1.",
             default_contribution="aut",
             consider_contribution=0,  # avoid duplicates
-        ) + load_persons_from_marc21(
-            obj=obj,
+        )
+        added_entry_personal_names = self.load_persons_from_marc21(
+            obj,
             field_number="700.1.",
             include_contribution="aut",
         )
 
+        creators = main_entry_personal_names + added_entry_personal_names
+
         # creator is mandatory: add dummy entry if creators_marc21 is empty
-        if not creators_marc21:
-            creators_marc21 = [{"ind1": "1", "ind2": "_", "subfields": {"a": ["N/A"]}}]
+        if not creators:
+            creators = [{"ind1": "1", "ind2": "_", "subfields": {"a": ["N/A"]}}]
 
-        creators = [
-            PersonSchema43(exclude=("contributorType",)).dump(p)
-            for p in creators_marc21
-        ]
-
-        return creators
+        return [PersonSchema43(exclude=("contributorType",)).dump(p) for p in creators]
 
 
-class ContributorField(Field):
+class ContributorField(Field, PersonMixin):
     """Class to extract contributors from metadata."""
 
-    @metadata
-    def serialize(
+    _CHECK_ATTRIBUTE = False
+
+    def _serialize(
         self,
-        attr: str,
-        obj: Marc21Metadata,
-        accessor: Callable[[Any, str, Any], Any] | None,
-        **kwargs,
+        _: None,  # value is None since  _CHECK_ATTRIBUTE == False
+        attr: str | None,  # noqa: ARG002
+        obj: dict,
+        **__: dict,
     ) -> list | _Missing:
-        """Generate a list of contributors."""
-        contributors_marc21 = load_persons_from_marc21(
-            obj=obj,
+        """Serialize."""
+        main_entry_contributors = self.load_persons_from_marc21(
+            obj,
             field_number="100.1.",
             include_contribution="edt",
-        ) + load_persons_from_marc21(
-            obj=obj,
+        )
+        added_entry_contributors = self.load_persons_from_marc21(
+            obj,
             field_number="700.1.",
             default_contribution="other",
             exclude_contribution="aut",
         )
 
+        contributors_marc21 = main_entry_contributors + added_entry_contributors
         contributors = [PersonSchema43().dump(p) for p in contributors_marc21]
 
         return contributors or missing
 
 
-class Marc21DataCite43Schema(Schema):
-    """DataCite JSON 4.3 Marshmallow Schema."""
+class AlternateIdentifierField(Field):
+    """Class to extract alternate identifiers."""
 
-    types = Method("get_type")
-    titles = Method("get_titles")
-    creators = CreatorField()
-    publisher = Method("get_publisher")
-    publicationYear = Method("get_publication_year")  # noqa: N815
-    schemaVersion = Constant("http://datacite.org/schema/kernel-4")  # noqa: N815
-    subjects = Method("get_subject")
-    contributors = ContributorField()
-    language = Method("get_language")
-    dates = Method("get_dates")
-    alternateIdentifiers = Method("get_alternate_identifiers")  # noqa: N815
-    relatedIdentifiers = Method("get_related_identifiers")  # noqa: N815
-    rightsList = Method("get_rights_list")  # noqa: N815
-    descriptions = Method("get_description")
-    geoLocations = Method("get_geo_locations")  # noqa: N815
-    relatedItems = Method("get_related_items")  # noqa: N815
+    _CHECK_ATTRIBUTE = False
 
     def _get_alternate_identifiers_by_field(
         self,
@@ -248,6 +225,91 @@ class Marc21DataCite43Schema(Schema):
             }
             for identifier in obj.get_values(*field_number.split("."))
         ]
+
+    def get_alternate_identifiers_from_pids(
+        self,
+        obj: dict,
+    ) -> list[dict[str, str]]:
+        """Get alternate identifiers from pids."""
+        pids = []
+        for scheme, id_ in obj["pids"].items():
+            id_scheme = (
+                current_app.config["MARC21_IDENTIFIERS_SCHEMES"]
+                .get(scheme, {})
+                .get("datacite", scheme)
+            )
+
+            if id_scheme:
+                pids.append(
+                    {
+                        "alternateIdentifier": id_["identifier"],
+                        "alternateIdentifierType": id_scheme,
+                    },
+                )
+        return pids
+
+    @metadata
+    def get_alternate_identifiers_from_metadata(
+        self,
+        obj: Marc21Metadata,
+    ) -> list[dict[str, str]]:
+        """Get alternate identifiers from metadata."""
+        ebook_isbn = self._get_alternate_identifiers_by_field(
+            obj,
+            field_number="020...a",
+            id_type="ISBN",
+        )
+        print_isbn = self._get_alternate_identifiers_by_field(
+            obj,
+            field_number="020...z",
+            id_type="ISBN",
+        )
+        issn = self._get_alternate_identifiers_by_field(
+            obj,
+            field_number="022...a",
+            id_type="ISSN",
+        )
+        doi = self._get_alternate_identifiers_by_field(
+            obj,
+            field_number="856.4.0.u",
+            id_type="DOI",
+        )
+
+        return ebook_isbn + print_isbn + issn + doi
+
+    def _serialize(
+        self,
+        _: None,  # value is None since  _CHECK_ATTRIBUTE == False
+        attr: str | None,  # noqa: ARG002
+        obj: dict,
+        **__: dict,
+    ) -> list | _Missing:
+        """Serialize."""
+        pids = self.get_alternate_identifiers_from_pids(obj)
+        metadata = self.get_alternate_identifiers_from_metadata(obj)
+
+        return pids + metadata or missing
+
+
+class Marc21DataCite43Schema(Schema):
+    """DataCite JSON 4.3 Marshmallow Schema."""
+
+    types = Method("get_type")
+    titles = Method("get_titles")
+    creators = CreatorField()
+    publisher = Method("get_publisher")
+    publicationYear = Method("get_publication_year")  # noqa: N815
+    schemaVersion = Constant("http://datacite.org/schema/kernel-4")  # noqa: N815
+    subjects = Method("get_subject")
+    contributors = ContributorField()
+    language = Method("get_language")
+    dates = Method("get_dates")
+    alternateIdentifiers = AlternateIdentifierField()  # noqa: N815
+    relatedIdentifiers = Method("get_related_identifiers")  # noqa: N815
+    rightsList = Method("get_rights_list")  # noqa: N815
+    descriptions = Method("get_description")
+    geoLocations = Method("get_geo_locations")  # noqa: N815
+    relatedItems = Method("get_related_items")  # noqa: N815
 
     @metadata
     def get_type(self, obj: Marc21Metadata) -> dict[str, str]:
@@ -368,54 +430,6 @@ class Marc21DataCite43Schema(Schema):
         """Get list of date-dicts."""
         # not implemented yet
         return missing
-
-    def get_alternate_identifiers(
-        self,
-        obj: dict,
-    ) -> list[dict[str, str]] | _Missing:
-        """Get alternate identifiers."""
-        # pids
-        pids = []
-        for scheme, id_ in obj["pids"].items():
-            id_scheme = get_scheme_datacite(
-                scheme,
-                "MARC21_IDENTIFIERS_SCHEMES",
-                default=scheme,
-            )
-
-            if id_scheme:
-                pids.append(
-                    {
-                        "alternateIdentifier": id_["identifier"],
-                        "alternateIdentifierType": id_scheme,
-                    },
-                )
-
-        # further identifiers from metadata
-        metadata = Marc21Metadata(json=obj["metadata"])
-
-        ebook_isbn = self._get_alternate_identifiers_by_field(
-            metadata,
-            field_number="020...a",
-            id_type="ISBN",
-        )
-        print_isbn = self._get_alternate_identifiers_by_field(
-            metadata,
-            field_number="020...z",
-            id_type="ISBN",
-        )
-        issn = self._get_alternate_identifiers_by_field(
-            metadata,
-            field_number="022...a",
-            id_type="ISSN",
-        )
-        doi = self._get_alternate_identifiers_by_field(
-            metadata,
-            field_number="856.4.0.u",
-            id_type="DOI",
-        )
-
-        return pids + ebook_isbn + print_isbn + issn + doi or missing
 
     @metadata
     def get_related_identifiers(
