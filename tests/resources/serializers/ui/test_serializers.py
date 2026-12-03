@@ -3,6 +3,13 @@
 
 """Tests for Resources UI marc21 serializer."""
 
+from collections.abc import Callable
+from json import load
+from pathlib import Path
+from typing import Any
+
+import decorator
+import pytest
 from flask import Flask
 
 from invenio_records_marc21.resources.serializers.ui import Marc21UIJSONSerializer
@@ -15,31 +22,43 @@ def test_ui_json_serializer_init() -> None:
     assert isinstance(marc.object_schema, Marc21UISchema)
 
 
-def test_ui_json_serializer_dump_obj(app: Flask, full_record: dict) -> None:
+def load_as_json(func: Callable) -> Any:  # noqa: ANN401
+    """Decorate to load content of file as dictionary from a json file."""
+
+    def wrapper(*args: dict, **__: dict) -> Any:  # noqa: ANN401
+        parent = Path(__file__).parent
+        with Path(f"{parent}/../data/{args[2]}.json").open() as fp:
+            test = load(fp)
+        with Path(f"{parent}/../data/{args[3]}.json").open() as fp:
+            expected = load(fp)
+        return func(args[1], test, expected)
+
+    return decorator.decorator(wrapper, func)
+
+
+@pytest.mark.parametrize(
+    ("test_record", "expected_ui"),
+    [
+        ("primer_test", "primer_expected_ui"),
+        ("publ_ebook_test", "publ_ebook_expected_ui"),
+        ("map_test", "map_expected_ui"),
+        ("abstract_test", "abstract_expected_ui"),
+        ("isbn_test", "isbn_expected_ui"),
+    ],
+)
+@load_as_json
+def test_ui_json_serializer_dump_obj(
+    app: Flask,
+    test_record: dict,
+    expected_ui: dict,
+) -> None:
     """Test ui json serializer."""
     with app.app_context():
         marc = Marc21UIJSONSerializer()
-        obj = marc.dump_obj(full_record)
+        obj = marc.dump_obj(test_record)
 
-        expected = {
-            "languages": [],
-            "authors": [{"a": ["Philipp"]}],
-            "titles": ["The development of high strain actuator materials"],
-            "copyright": [],
-            "description": "",
-            "included_in": "",
-            "notes": [],
-            "resource_type": "",
-            "terms_of_use": "",
-            "published": "",
-            "publisher": "TU Graz",
-            "license": {"url": "", "short": ""},
-            "version": "",
-            "youtube": "",
-            "isbn": "",
-        }
         assert isinstance(obj["metadata"], dict)
-        assert expected == obj["ui"]["metadata"]
+        assert expected_ui["ui"]["metadata"] == obj["ui"]["metadata"]
 
 
 def test_ui_json_serializer_dump_list(app: Flask, list_records: dict) -> None:

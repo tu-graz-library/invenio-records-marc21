@@ -30,10 +30,11 @@ class MetadataField(Field):
             "authors": self.get_authors(metadata),
             "titles": self.get_titles(metadata),
             "copyright": metadata.get_values("264"),
+            "content": metadata.get_values("520", subf_code="a"),
             "description": self.get_description(metadata),
             "notes": metadata.get_values("500"),
             "resource_type": self.get_resource_type(metadata),
-            "published": self.get_published_month(metadata),
+            "published": self.get_publication_date(metadata),
             "publisher": self.get_publisher(metadata),
             "license": self.get_license(metadata),
             "youtube": self.get_youtube(metadata),
@@ -41,6 +42,12 @@ class MetadataField(Field):
             "terms_of_use": self.get_terms_of_use(metadata),
             "included_in": self.get_included_in(metadata),
             "version": self.get_version_of_record(metadata),
+            "version_information": self.get_version_information(metadata),
+            "coordinates": metadata.get_values("255", subf_code="c"),
+            "scale": metadata.get_values("255", subf_code="a"),
+            "series_volume": self.get_series_volume(metadata),
+            "keywords": metadata.get_values("653", subf_code="a"),
+            "alternate_title": self.get_alternate_title(metadata),
         }
 
     def get_authors(self, metadata: Marc21Metadata) -> list[dict]:
@@ -60,24 +67,24 @@ class MetadataField(Field):
 
         The normal separator between the main title and the additional
         title is ':'.
-
-        There are special cases where the 245 subfield 'b' has a '='
-        in front. If this happens the separator between 'a' and 'b'
-        should not be ':' because there is already the '=' as a
-        separator.
         """
         titles = metadata.get_values("245", subf_code="a")
         additional_titles = metadata.get_values("245", subf_code="b")
 
-        if len(additional_titles) > 0 and additional_titles[0][0] != "=":
+        # remove alternate titles (follow "=")
+        for i, add_title in enumerate(additional_titles):
+            additional_titles[i] = add_title.split("=")[0]
+        additional_titles = list(filter(None, additional_titles))
+
+        if len(additional_titles) > 0:
             titles += [":"]
 
         titles += additional_titles
 
         return [re.sub(r"[<>]", "", title) for title in titles]
 
-    def get_published_month(self, metadata: Marc21Metadata) -> str:
-        """Get published month."""
+    def get_publication_date(self, metadata: Marc21Metadata) -> str:
+        """Get publication date."""
         values = metadata.get_values("260", subf_code="c")
         if len(values) > 0:
             return "".join(values)
@@ -156,7 +163,8 @@ class MetadataField(Field):
 
     def get_isbn(self, metadata: Marc21Metadata) -> str:
         """Get isbn."""
-        return ""
+        values = metadata.get_values("020", subf_code="a")
+        return (", ").join(values)
 
     def get_terms_of_use(self, metadata: Marc21Metadata) -> str:
         """Get terms of use."""
@@ -177,3 +185,40 @@ class MetadataField(Field):
         if field:
             return f"https://doi.org/{field.get("o")}"
         return ""
+
+    def get_version_information(self, metadata: Marc21Metadata) -> str:
+        """Get version information of publication."""
+        version_info_251_a = {
+            "ao": "Draft Version",
+            "smur": "Submitted Manuscript",
+            "am": "Accepted Manuscript",
+            "p": "Proof",
+            "vor": "Version of Record",
+            "cvor": "Corrected Version of Record",
+            "evor": "Enhanced Version of Record",
+        }
+
+        value = metadata.get_value("251", subf_code="a")
+        if value:
+            return version_info_251_a.get(value, "Unknown Version")
+        return ""
+
+    def get_series_volume(self, metadata: Marc21Metadata) -> str:
+        """Get series and volume (if present)."""
+        series = metadata.get_value("490", subf_code="a")
+        volume = metadata.get_value("490", subf_code="v")
+        return series + ", " + volume if len(volume) > 0 else series
+
+    def get_alternate_title(self, metadata: Marc21Metadata) -> str:
+        """Get the alternate title."""
+        alt_titles = metadata.get_values("246", subf_code="a")
+        additional_alt_titles = metadata.get_values("246", subf_code="b")
+
+        titles = ", ".join(alt_titles)
+
+        if len(additional_alt_titles) > 0:
+            titles += " : "
+
+        titles += ", ".join(additional_alt_titles)
+
+        return re.sub(r"[<>]", "", titles)

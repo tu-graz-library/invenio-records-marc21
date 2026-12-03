@@ -1,0 +1,28 @@
+{
+	"ui": {
+		"metadata": {
+			"languages": [],
+			"authors": [{"a": ["Merian, Mathew"]}],
+			"titles": ["Topographia Ipsumvillae"],
+			"copyright": [],
+			"content": [],
+			"description": "",
+			"notes": [],
+			"resource_type": "",
+			"published": "",
+			"publisher": "Universitas Ipsumvillensis",
+			"license": {"url": "", "short": ""},
+			"youtube": "",
+			"isbn": "",
+			"terms_of_use": "",
+			"included_in": "",
+			"version": "",
+			"version_information": "",
+			"coordinates": ["E 15\u00b020'38.40\" - E 15\u00b032'27.60\" / N 46\u00b059'34.80\" - N 47\u00b0 08' 34.80\""],
+			"scale": ["1:25000"],
+			"series_volume": "",
+			"keywords": [],
+			"alternate_title": "Topography of Ipsumville"
+		}
+    }
+}

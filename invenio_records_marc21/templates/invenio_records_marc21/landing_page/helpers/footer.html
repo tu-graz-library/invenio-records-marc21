@@ -2,24 +2,16 @@
 SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
 SPDX-License-Identifier: MIT
 #}
-
-
-<hr class="thin-line"/>
+<hr class="thin-line" />
 <div class="ui grid">
-  <div class="two column row top-bottom-padded font-small">
-    <div class="four wide column">
-      <p><strong>{{_("Upload information")}}</strong></p>
+    <div class="two column row top-bottom-padded font-small">
+        <div class="four wide column">
+            <p><strong>{{ _("Upload information") }}</strong></p>
+        </div>
+        <div class="twelve wide column">
+            <span class="label text-muted">
+                <b>{{ _("Created:") }}</b> {{ record.ui.created }} | <b>{{ _("Modified:") }}</b> {{ record.ui.updated }}
+            </span>
+        </div>
     </div>
-    <div class="twelve wide column">
-      <span class="label text-muted">
-        <b>{{_("Created:")}}</b> {{ record.ui.created }} | <b>{{_("Modified:")}}</b> {{ record.ui.updated }}
-      </span>
-    </div>
-  </div>
-  <div class="centered row" id="jump-btn">
-    <a style="cursor: pointer;" href="#">
-      <span class="ui button">
-        <i class="arrow alternate circle up outline icon"></i>{{_("Jump up")}}</span>
-    </a>
-  </div>
 </div>

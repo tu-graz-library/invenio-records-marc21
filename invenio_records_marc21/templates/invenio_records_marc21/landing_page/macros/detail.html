@@ -2,138 +2,144 @@
 SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
 SPDX-License-Identifier: MIT
 #}
-
 {% macro show_sanitized_detail(title, value) %}
-<dt class="ui tiny header">{{ title | sanitize_html()| safe}}</dt>
-<dd>{{ value | sanitize_html()| safe }}</dd>
+    <dt class="ui tiny header">{{ title | sanitize_html()| safe }}</dt>
+    <dd>
+        {{ value | sanitize_html()| safe }}
+    </dd>
 {%- endmacro %}
-
 {% macro show_detail(title, value, type="str", url="") %}
-  {% if value %}
-    <div class="item">
-      <span style="font-weight: bolder;">{{ title }}:</span>
-      <span>
-        {% if type == "authors" %}
-          {% for author in value %}
-            <span>{{ author.get("a")[0]}}</span>
-            {% if not loop.last %}
-              <span>;</span>
-            {% endif %}
-          {% endfor %}
-        {% elif value is iterable and (value is not string and value is not mapping) %}
-          <span>{{ value | join(', ') }}</span>
-        {% elif type == "link" %}
-          {% if url %}
-            {% set link = url %}
-          {% else %}
-            {% set link = value %}
-          {% endif %}
-
-          <a href={{link}} title="license" target="_blank">
-            {{ value }}
-            <i class="external alternate icon"></i>
-          </a>
-        {%else %}
-          <span>{{ value }}</span>
-        {% endif %}
-      </span>
-    </div>
-  {% endif %}
+    {% if value %}
+        <div class="item">
+            <span style="font-weight: bolder;">{{ title }}:</span>
+            <span>
+                {% if type == "authors" %}
+                    {% for author in value %}
+                        <span>{{ author.get("a")[0] }}</span>
+                        {% if not loop.last %}
+                            <span>;</span>
+                        {% endif %}
+                    {% endfor %}
+                {% elif value is iterable and (value is not string and value is not mapping) %}
+                    <span>{{ value | join(", ") }}</span>
+                {% elif type == "link" %}
+                    {% if url %}
+                        {% set link = url %}
+                    {% else %}
+                        {% set link = value %}
+                    {% endif %}
+                    <a href="{{ link }}" title="license" target="_blank">
+                        {{ value }}
+                        <i class="external alternate icon"></i>
+                    </a>
+                {% else %}
+                    <span>{{ value }}</span>
+                {% endif %}
+            </span>
+        </div>
+    {% endif %}
 {%- endmacro %}
-
 {% macro show_personal_name(metadata) %}
-  {% set key = _("Name") %}
-  {% set value = metadata.authors %}
-  {{ show_detail(key, value, "authors") }}
+    {% set key = _("Name") %}
+    {% set value = metadata.authors %}
+    {{ show_detail(key, value, "authors") }}
 {%- endmacro %}
-
 {% macro show_description(metadata) %}
-  {% set key = _("Description") %}
-  {% set value = metadata.general_note.general_note %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Description") %}
+    {% set value = metadata.general_note.general_note %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_published(metadata) %}
-  {% set key = _("Published") %}
-  {% set value = metadata.published %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Published") %}
+    {% set value = metadata.published %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_publisher(metadata) %}
-  {% set key = _("Publisher") %}
-  {% set value = metadata.publisher %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Publisher") %}
+    {% set value = metadata.publisher %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_license(metadata) %}
-  {% set key = _("License") %}
-  {% set value = metadata.license.short %}
-  {% set url = metadata.license.url %}
-  {{ show_detail(key, value, "link", url) }}
+    {% set key = _("License") %}
+    {% set value = metadata.license.short %}
+    {% set url = metadata.license.url %}
+    {{ show_detail(key, value, "link", url) }}
 {%- endmacro %}
-
 {% macro show_youtube(metadata) %}
-  {% set key = _("Youtube") %}
-  {% set value = metadata.youtube %}
-  {{ show_detail(key, value, "link") }}
+    {% set key = _("Youtube") %}
+    {% set value = metadata.youtube %}
+    {{ show_detail(key, value, "link") }}
 {%- endmacro %}
-
 {% macro show_publisher_doi(metadata) %}
-  {% set key = _("Publisher") %}
-  {% set value = metadata.publisher_doi %}
-  {{ show_detail(key, value, "link") }}
+    {% set key = _("Publisher") %}
+    {% set value = metadata.publisher_doi %}
+    {{ show_detail(key, value, "link") }}
 {%- endmacro %}
-
 {% macro show_language(metadata) %}
-  {% set key = _("Language") %}
-  {% set value = metadata.languages %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Language") %}
+    {% set value = metadata.languages %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_resource_type(metadata) %}
-  {% set key = _("Resource Type") %}
-  {% set value = metadata.resource_type %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Resource Type") %}
+    {% set value = metadata.resource_type %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_thesis_information(metadata) %}
-  {% set key = _("Thesis Information") %}
-  {% set value = metadata.notes %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Thesis Information") %}
+    {% set value = metadata.notes %}
+    {{ show_detail(key, value) }}
 {%- endmacro %}
-
 {% macro show_title(metadata) %}
-  {% set key = _("Title") %}
-  {% set value = metadata.titles %}
-  {{ show_detail(key, value) }}
-
-  {#
+    {% set key = _("Title") %}
+    {% set value = metadata.titles %}
+    {{ show_detail(key, value) }}
+    {#
   {% set key = _("Stmt. of Responsibility") %}
   {% set value = metadata.title_statement.statement_of_responsibility %}
   {{ show_detail(key, value) }}
   #}
 {% endmacro %}
-
 {% macro show_physical_description(metadata) %}
-  {% set key = _("Type/Extent/Format") %}
-  {% set value = metadata.descriptions %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Type/Extent/Format") %}
+    {% set value = metadata.descriptions %}
+    {{ show_detail(key, value) }}
 {% endmacro %}
-
 {% macro show_terms_of_use(metadata) %}
-  {% set key = _("Terms of Use") %}
-  {% set value = metadata.terms_of_use %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Terms of Use") %}
+    {% set value = metadata.terms_of_use %}
+    {{ show_detail(key, value) }}
 {% endmacro %}
-
 {% macro show_included_in(metadata) %}
-  {% set key = _("Included In") %}
-  {% set value = metadata.included_in %}
-  {{ show_detail(key, value) }}
+    {% set key = _("Included In") %}
+    {% set value = metadata.included_in %}
+    {{ show_detail(key, value) }}
 {% endmacro %}
-
 {% macro show_version_of_record(metadata) %}
-  {% set key = _("Version of the Record") %}
-  {% set value = metadata.version %}
-  {{ show_detail(key, value, "link") }}
+    {% set key = _("Version of the Record") %}
+    {% set value = metadata.version %}
+    {{ show_detail(key, value, "link") }}
+{% endmacro %}
+{% macro show_coordinates(metadata) %}
+    {% set key = _("Coordinates") %}
+    {% set value = metadata.coordinates %}
+    {{ show_detail(key, value) }}
+    {% set key = _("Scale") %}
+    {% set value = metadata.scale %}
+    {{ show_detail(key, value) }}
+{% endmacro %}
+{% macro show_series(metadata) %}
+    {% set key = _("Series") %}
+    {% set value = metadata.series_volume %}
+    {{ show_detail(key, value) }}
+{% endmacro %}
+{% macro show_keywords(metadata) %}
+    {% set key = _("Keywords") %}
+    {% set value = metadata.keywords %}
+    {{ show_detail(key, value) }}
+{% endmacro %}
+{% macro show_alternate_title(metadata) %}
+    {% set key = _("Alternate title") %}
+    {% set value = metadata.alternate_title %}
+    {{ show_detail(key, value, title) }}
 {% endmacro %}

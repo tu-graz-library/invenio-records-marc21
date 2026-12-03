@@ -6,9 +6,15 @@
 from re import search
 from typing import cast
 
+from invenio_i18n import gettext as _
 from marshmallow.fields import Field
 
 from ....services.record.metadata import DataField, Marc21Metadata
+
+roles = {
+    "aut": _("Author"),
+    "edt": _("Editor"),
+}
 
 
 class CreatorsField(Field):
@@ -55,7 +61,8 @@ class CreatorsField(Field):
                 },
             }
 
-            if role := author.get("4"):
+            role_value = author.get("4")
+            if role := roles.get(role_value, ""):
                 creator["role"] = {"title": role}
 
             if orcid := author.get("2"):
