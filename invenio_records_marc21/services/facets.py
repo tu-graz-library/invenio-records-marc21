@@ -32,6 +32,13 @@ resource_type = NestedTermsFacet(
     value_labels={
         ResourceTypeEnum.HSMASTER.value: _("Masterthesis"),
         ResourceTypeEnum.HSDISS.value: _("Dissertation"),
+        ResourceTypeEnum.HSHABIL.value: _("Habilitation"),
+        ResourceTypeEnum.HSBACHELOR.value: _("Bachelor's thesis"),
+        ResourceTypeEnum.HSDIPL: _("Diploma thesis"),
+        ResourceTypeEnum.NAK: _("Archival collection"),
+        ResourceTypeEnum.OAARTICLE: _("Journal article"),
+        ResourceTypeEnum.OABOOKPART: _("Book chapter"),
+        ResourceTypeEnum.OAMONOGRAPH: _("Book"),
     },
 )
 

@@ -9,6 +9,8 @@ from flask import current_app
 from marshmallow import Schema, missing, pre_dump
 from marshmallow.fields import Constant, Method
 
+from invenio_records_marc21.records.fields.resourcetype import ResourceTypeEnum
+
 from ....services.record import Marc21Metadata
 
 
@@ -153,15 +155,15 @@ class Marc21DataCite43Schema(Schema):
         map_970d_to_datacite = {
             # from https://wiki.obvsg.at/Katalogisierungshandbuch/Kategorienuebersicht970FE
             # to https://datacite-metadata-schema.readthedocs.io/en/4.7/properties/resourcetype/#a-resourcetypegeneral
-            "HS-BACHELOR": "Other",  # (Restliche Hochschulgschriften)
-            "HS-DIPL": "Other",  # (Diplomarbeiten (vor Bologna))
-            "HS-DISS": "Dissertation",  # (Doktoratsstudien)
-            "HS-HABIL": "Other",  # (Habil.-Schriften)
-            "HS-MASTER": "Other",  # (Master-Arbeiten (nach Bologna))
-            "NAK": "Other",  # (Nachlasskatalogisierung)
-            "OA-ARTICLE": "JournalArticle",  # (Aufsatz in einer Zeitschrift)
-            "OA-BOOKPART": "BookChapter",  # (Aufsatz in einem Sammelwerk)
-            "OA-MONOGRAPH": "Book",  # (Buch)
+            ResourceTypeEnum.HSBACHELOR.value: "Other",  # (Restliche Hochschulgschriften)
+            ResourceTypeEnum.HSDIPL.value: "Other",  # (Diplomarbeiten (vor Bologna))
+            ResourceTypeEnum.HSDISS.value: "Dissertation",  # (Doktoratsstudien)
+            ResourceTypeEnum.HSHABIL.value: "Other",  # (Habil.-Schriften)
+            ResourceTypeEnum.HSMASTER.value: "Other",  # (Master-Arbeiten (nach Bologna))
+            ResourceTypeEnum.NAK.value: "Other",  # (Nachlasskatalogisierung)
+            ResourceTypeEnum.OAARTICLE.value: "JournalArticle",  # (Aufsatz in einer Zeitschrift)
+            ResourceTypeEnum.OABOOKPART.value: "BookChapter",  # (Aufsatz in einem Sammelwerk)
+            ResourceTypeEnum.OAMONOGRAPH.value: "Book",  # (Buch)
             # from TU Graz Verlag
             "Monografie": "Book",
             "Konferenzbeitrag": "ConferencePaper",

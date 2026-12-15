@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: invenio-records-marc21 0.2.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-15 10:12+0100\n"
-"PO-Revision-Date: 2026-12-15 13:43+0100\n"
+"POT-Creation-Date: 2026-12-15 10:24+0100\n"
+"PO-Revision-Date: 2026-12-15 13:53+0100\n"
 "Last-Translator: \n"
 "Language-Team: de <LL@li.org>\n"
 "Language: de\n"
@@ -109,6 +109,41 @@ msgstr "Masterarbeit"
 msgid "Dissertation"
 msgstr "Dissertation"
 
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:150
+#: invenio_records_marc21/services/facets.py:35
+msgid "Habilitation"
+msgstr "Habilitationsschrift"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:151
+#: invenio_records_marc21/services/facets.py:36
+msgid "Bachelor's thesis"
+msgstr "Bachelorarbeit"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:152
+#: invenio_records_marc21/services/facets.py:37
+msgid "Diploma thesis"
+msgstr "Diplomarbeit"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:153
+#: invenio_records_marc21/services/facets.py:38
+msgid "Archival collection"
+msgstr "Nachlasskatalogisierung"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:154
+#: invenio_records_marc21/services/facets.py:39
+msgid "Journal article"
+msgstr "Artikel"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:155
+#: invenio_records_marc21/services/facets.py:40
+msgid "Book chapter"
+msgstr "Buchkapitel"
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:156
+#: invenio_records_marc21/services/facets.py:41
+msgid "Book"
+msgstr "Monographie"
+
 #: invenio_records_marc21/services/facets.py:16
 msgid "Status"
 msgstr "Status"
@@ -131,7 +166,7 @@ msgstr "Datei-Typ"
 msgid "Resource type"
 msgstr "Ressource-Typ"
 
-#: invenio_records_marc21/services/facets.py:40
+#: invenio_records_marc21/services/facets.py:47
 #: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:63
 #: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:82
 msgid "Publisher"
