@@ -1208,10 +1208,10 @@
                       "additionalProperties":true,
                       "properties": {
                           "ind1": {
-                              "enum": ["1", "3", "0"]
+                              "enum": ["_", " ", ""]
                           },
                           "ind2": {
-                              "enum": ["1", "0", "_", " ", ""]
+                              "enum": ["_", " ", ""]
                           },
                           "subfields": {
                               "type":"object" ,
