@@ -1,71 +1,69 @@
-# Translations template for invenio-records-marc21.
-# Copyright (C) 2024 Graz University of Technology
-# This file is distributed under the same license as the
-# invenio-records-marc21 project.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2024.
+# Translations template for PROJECT.
+# Copyright (C) 2026 Graz University of Technology
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: invenio-records-marc21 0.21.0\n"
-"Report-Msgid-Bugs-To: info@tugraz.at\n"
-"POT-Creation-Date: 2024-05-19 10:39+0200\n"
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-15 10:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.14.0\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: invenio_records_marc21/config.py:179 invenio_records_marc21/config.py:186
-#: invenio_records_marc21/config.py:201 invenio_records_marc21/config.py:209
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:24
-#: tests/conftest.py:441 tests/conftest.py:448
-msgid "DOI"
-msgstr ""
-
-#: tests/services/schemas/access/test_record.py:45
-msgid "'record' must be either 'public' or 'restricted'"
-msgstr ""
-
-#: tests/services/schemas/access/test_record.py:57
-msgid "'files' must be either 'public' or 'restricted'"
-msgstr ""
-
-#: invenio_records_marc21/config.py:54
+#: invenio_records_marc21/config.py:60
 msgid "Best match"
 msgstr ""
 
-#: invenio_records_marc21/config.py:58
+#: invenio_records_marc21/config.py:64
 msgid "Newest"
 msgstr ""
 
-#: invenio_records_marc21/config.py:62
+#: invenio_records_marc21/config.py:68
 msgid "Oldest"
 msgstr ""
 
-#: invenio_records_marc21/config.py:66
+#: invenio_records_marc21/config.py:72
 msgid "Version"
 msgstr ""
 
-#: invenio_records_marc21/config.py:70
+#: invenio_records_marc21/config.py:76
 msgid "Recently updated"
 msgstr ""
 
-#: invenio_records_marc21/config.py:74
+#: invenio_records_marc21/config.py:80
 msgid "Least recently updated"
 msgstr ""
 
-#: invenio_records_marc21/config.py:78
+#: invenio_records_marc21/config.py:84
 msgid "Most viewed"
 msgstr ""
 
-#: invenio_records_marc21/config.py:81
+#: invenio_records_marc21/config.py:88
 msgid "Most downloaded"
 msgstr ""
 
-#: invenio_records_marc21/errors.py:46
+#: invenio_records_marc21/config.py:202 invenio_records_marc21/config.py:209
+#: invenio_records_marc21/config.py:228 invenio_records_marc21/config.py:241
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:22
+msgid "DOI"
+msgstr ""
+
+#: invenio_records_marc21/config.py:213
+msgid "OAI ID"
+msgstr ""
+
+#: invenio_records_marc21/config.py:232 invenio_records_marc21/config.py:248
+msgid "OAI"
+msgstr ""
+
+#: invenio_records_marc21/errors.py:41
 msgid ""
 "The table you are looking for does not exist.\n"
 "Maybe you missed to re-setup the services after the marc21 module was "
@@ -73,96 +71,156 @@ msgid ""
 "Try to do a invenio-cli services setup -f"
 msgstr ""
 
-#: invenio_records_marc21/errors.py:51
+#: invenio_records_marc21/errors.py:46
 msgid ""
 "Connection to Services refused.\n"
 "Maybe you missed to start the services.\n"
 "Try to do a invenio-cli services setup -f"
 msgstr ""
 
-#: invenio_records_marc21/errors.py:56
+#: invenio_records_marc21/errors.py:50
 msgid "User has not the permissions."
 msgstr ""
 
-#: invenio_records_marc21/resources/serializers/ui/fields/metadata.py:225
+#: invenio_records_marc21/ext.py:168
+#: invenio_records_marc21/templates/invenio_records_marc21/search/search.html:6
+msgid "Publications"
+msgstr ""
+
+#: invenio_records_marc21/resources/iiif.py:97
+msgid "Image size limit exceeded"
+msgstr ""
+
+#: invenio_records_marc21/resources/iiif.py:104
+msgid ""
+"The record associated with this file has been deleted. See deletion "
+"notice."
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:148
+#: invenio_records_marc21/services/facets.py:33
 msgid "Masterthesis"
 msgstr ""
 
-#: invenio_records_marc21/resources/serializers/ui/fields/metadata.py:226
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:149
+#: invenio_records_marc21/services/facets.py:34
 msgid "Dissertation"
 msgstr ""
 
-#: invenio_records_marc21/services/facets.py:19
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:150
+#: invenio_records_marc21/services/facets.py:35
+msgid "Habilitation"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:151
+#: invenio_records_marc21/services/facets.py:36
+msgid "Bachelor's thesis"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:152
+#: invenio_records_marc21/services/facets.py:37
+msgid "Diploma thesis"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:153
+#: invenio_records_marc21/services/facets.py:38
+msgid "Archival collection"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:154
+#: invenio_records_marc21/services/facets.py:39
+msgid "Journal article"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:155
+#: invenio_records_marc21/services/facets.py:40
+msgid "Book chapter"
+msgstr ""
+
+#: invenio_records_marc21/resources/serializers/ui/metadata.py:156
+#: invenio_records_marc21/services/facets.py:41
+msgid "Book"
+msgstr ""
+
+#: invenio_records_marc21/services/facets.py:16
 msgid "Status"
 msgstr ""
 
-#: invenio_records_marc21/services/facets.py:20
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:46
+#: invenio_records_marc21/services/facets.py:17
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:57
 msgid "Published"
 msgstr ""
 
-#: invenio_records_marc21/services/facets.py:20
+#: invenio_records_marc21/services/facets.py:17
 msgid "Not published"
 msgstr ""
 
-#: invenio_records_marc21/services/facets.py:26
+#: invenio_records_marc21/services/facets.py:23
 msgid "File type"
 msgstr ""
 
-#: invenio_records_marc21/services/schemas/__init__.py:35
-msgid "Invalid persistent identifier scheme."
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/index.html:25
-msgid "Type and press enter to search"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:12
-msgid "New version"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:14
-msgid "New upload"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:16
-msgid "Edit upload"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/export.html:29
-msgid "Back to details"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/export.html:53
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:25
-msgid "Jump up"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:39
-msgid "Published date"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:40
-msgid "Published in"
-msgstr ""
-
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:49
+#: invenio_records_marc21/services/facets.py:31
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:37
 msgid "Resource type"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:53
+#: invenio_records_marc21/services/facets.py:47
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:63
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:82
+msgid "Publisher"
+msgstr ""
+
+#: invenio_records_marc21/services/schemas/__init__.py:28
+msgid "Invalid persistent identifier scheme."
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/index.html:19
+msgid "Type and press enter to search"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:10
+msgid "New version"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:12
+#: invenio_records_marc21/templates/invenio_records_marc21/user_dashboard/uploads.html:24
+msgid "New upload"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/deposit/index.html:14
+msgid "Edit upload"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/export.html:26
+msgid "Back to details"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/export.html:50
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:22
+msgid "Jump up"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:26
+msgid "Published date"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:26
+msgid "Published in"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/record.html:40
 msgid "Access status"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:11
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:8
 msgid "Tombstone"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:14
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:11
 msgid "Gone"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:16
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/tombstone.html:13
 #, python-format
 msgid ""
 "\n"
@@ -172,142 +230,166 @@ msgid ""
 "  "
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/details/subjects.html:12
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/subjects.html:12
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/details/subjects.html:9
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/subjects.html:9
 msgid "Subjects"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/authors.html:13
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/authors.html:10
 msgid "Rights Holder(s)"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/description.html:12
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:40
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/description.html:9
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:51
 msgid "Description"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/details.html:13
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/details.html:8
 msgid "Details"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/export.html:13
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/export.html:11
 msgid "Export"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/files.html:34
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:101
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/files.html:31
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:97
 msgid "Files"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/files.html:42
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:111
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/files.html:39
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:107
 msgid "Reason"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:14
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:11
 msgid "Upload information"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:18
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:15
 msgid "Created:"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:18
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/footer.html:15
 msgid "Modified:"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/statistics.html:18
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/statistics.html:16
 msgid "Views"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/statistics.html:28
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/statistics.html:26
 msgid "Downloads"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:34
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:51
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/helpers/title.html:14
+msgid "Creators and contributors"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:45
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:47
 msgid "Name"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:52
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:69
+msgid "License"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:76
+msgid "Youtube"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:88
 msgid "Language"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:58
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:94
 msgid "Resource Type"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:64
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:100
 msgid "Thesis Information"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:70
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:106
 msgid "Title"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:82
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:118
 msgid "Type/Extent/Format"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:15
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:124
+msgid "Terms of Use"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:130
+msgid "Included In"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/detail.html:136
+msgid "Version of the Record"
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:13
 msgid "Get the DOI badge!"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:21
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/doi.html:19
 msgid "DOI Badge"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:52
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:48
 msgid "Size"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:71
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:67
 msgid ""
 "This is the file fingerprint (checksum), which can be used to verify the "
 "file integrity."
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:81
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:77
 msgid "Preview"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:86
+#: invenio_records_marc21/templates/invenio_records_marc21/landing_page/macros/files.html:82
 msgid "Download"
 msgstr ""
 
-#: invenio_records_marc21/templates/invenio_records_marc21/user_dashboard/uploads.html:7
+#: invenio_records_marc21/templates/invenio_records_marc21/search/search.html:7
+msgid "Search and discover scientific publications."
+msgstr ""
+
+#: invenio_records_marc21/templates/invenio_records_marc21/user_dashboard/uploads.html:5
 msgid "Publication Uploads"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:16
+#: invenio_records_marc21/ui/records/wrappers.py:9
 msgid "Author"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:17
+#: invenio_records_marc21/ui/records/wrappers.py:10
 msgid "Author of dialog"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:18
+#: invenio_records_marc21/ui/records/wrappers.py:11
 msgid "Actor"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:19
+#: invenio_records_marc21/ui/records/wrappers.py:12
 msgid "Architect"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:20
+#: invenio_records_marc21/ui/records/wrappers.py:13
 msgid "Book producer"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:21
+#: invenio_records_marc21/ui/records/wrappers.py:14
 msgid "Creator"
 msgstr ""
 
-#: invenio_records_marc21/ui/records/wrappers.py:22
+#: invenio_records_marc21/ui/records/wrappers.py:15
 msgid "Curator"
-msgstr ""
-
-#: invenio_records_marc21/ui/theme/__init__.py:48
-msgid "Publications"
 msgstr ""
 

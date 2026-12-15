@@ -12,3 +12,17 @@ class ResourceTypeEnum(Enum):
     HSMASTER = "HS-MASTER"
 
     HSDISS = "HS-DISS"
+
+    HSHABIL = "HS-HABIL"
+
+    HSBACHELOR = "HS-BACHELOR"
+
+    HSDIPL = "HS-DIPL"
+
+    NAK = "NAK"
+
+    OAARTICLE = "OA-ARTICLE"
+
+    OABOOKPART = "OA-BOOKPART"
+
+    OAMONOGRAPH = "OA-MONOGRAPH"
