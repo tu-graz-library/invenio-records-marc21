@@ -4,15 +4,6 @@
 #}
 <div class="ui grid middle aligned">
     <div class="two column row">
-        <div class="left floated left aligned column">
-            <div class="twelve wide column">
-                <span class="ui"
-                      title="{{ _("Published date") }}">{{ _("Published") }} {{ metadata.published }}</span>
-                {%- if  metadata.version_information %}
-                    <span class="label text-muted">| {{ metadata.version_information }}</span>
-                {% endif %}
-            </div>
-        </div>
         <div class="right floated right aligned column">
             {% if metadata.resource_type %}
                 <span class="ui label small neutral"

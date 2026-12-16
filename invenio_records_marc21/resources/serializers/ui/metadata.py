@@ -85,6 +85,15 @@ class MetadataField(Field):
 
     def get_publication_date(self, metadata: Marc21Metadata) -> str:
         """Get publication date."""
+        value = metadata.get_value("008")
+        year_length = 4
+        marc_008_year_start = 7
+        marc_008_year_end = 11
+        publication_year: str = (
+            value[marc_008_year_start:marc_008_year_end] if value else ""
+        )
+        if len(publication_year) == year_length and publication_year.isdigit():
+            return publication_year
         values = metadata.get_values("260", subf_code="c")
         if len(values) > 0:
             return "".join(values)
@@ -105,7 +114,7 @@ class MetadataField(Field):
         university = metadata.get_value("971", ind1="5", subf_code="a")
         faculty = metadata.get_value("971", ind1="5", subf_code="b")
         institute = metadata.get_value("971", ind1="5", subf_code="c")
-        value = " | ".join([university, faculty, institute]) # noqa: FLY002
+        value = " | ".join([university, faculty, institute])  # noqa: FLY002
         if len(value) > 0:
             return value
         return ""

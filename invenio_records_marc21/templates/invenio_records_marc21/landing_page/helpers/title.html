@@ -13,15 +13,22 @@
             {%- include "invenio_app_rdm/records/details/creatibutors.html" %}
         </section>
     {% else %}
+        {# put a spacer between title and publishing information #}
         <div class="ui divider hidden"></div>
     {% endif %}
 </div>
 <div class="ui grid middle aligned">
     <div class="left floated left aligned column">
-        {%- if metadata.publisher %}
+        {% if metadata.publisher %}
             <span class="label text-muted">{{ metadata.publisher }}</span>
-        {%- endif %}
-        {%- if metadata.isbn %}
+        {% endif %}
+        {% if metadata.published %}
+            <span class="label text-muted">| {{ metadata.published }}</span>
+        {% endif %}
+        {% if metadata.version_information %}
+            <span class="label text-muted">| {{ metadata.version_information }}</span>
+        {% endif %}
+        {% if metadata.isbn %}
             <span class="label text-muted">| ISBN {{ metadata.isbn }}</span>
         {% endif %}
     </div>
