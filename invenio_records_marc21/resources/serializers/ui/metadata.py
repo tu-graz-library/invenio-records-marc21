@@ -32,7 +32,7 @@ class MetadataField(Field):
             "copyright": metadata.get_values("264"),
             "content": metadata.get_values("520", subf_code="a"),
             "description": self.get_description(metadata),
-            "notes": metadata.get_values("500"),
+            "notes": " | ".join(metadata.get_values("500")),
             "resource_type": self.get_resource_type(metadata),
             "published": self.get_publication_date(metadata),
             "publisher": self.get_publisher(metadata),

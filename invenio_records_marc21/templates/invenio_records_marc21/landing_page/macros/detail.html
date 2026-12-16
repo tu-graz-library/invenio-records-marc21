@@ -85,8 +85,8 @@ SPDX-License-Identifier: MIT
     {% set value = metadata.resource_type %}
     {{ show_detail(key, value) }}
 {%- endmacro %}
-{% macro show_thesis_information(metadata) %}
-    {% set key = _("Thesis Information") %}
+{% macro show_notes(metadata) %}
+    {% set key = _("Description") %}
     {% set value = metadata.notes %}
     {{ show_detail(key, value) }}
 {%- endmacro %}

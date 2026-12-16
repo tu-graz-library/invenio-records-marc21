@@ -2,7 +2,7 @@
   SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
   SPDX-License-Identifier: MIT
 #}
-{%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_license, show_youtube, show_terms_of_use, show_included_in, show_coordinates, show_series, show_keywords, show_alternate_title %}
+{%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_license, show_youtube, show_terms_of_use, show_included_in, show_coordinates, show_series, show_keywords, show_alternate_title, show_notes %}
 <h2 class="ui medium top attached header mt-0">{{ _("Additional Bibliographic Data") }}</h2>
 <div id="export-record"
      class="ui segment bottom attached exports rdm-sidebar">
@@ -19,6 +19,7 @@
                 {{ show_series(metadata) }}
                 {{ show_keywords(metadata) }}
                 {{ show_alternate_title(metadata) }}
+                {{ show_notes(metadata) }}
                 {{ show_youtube(metadata) }}
                 {{ show_terms_of_use(metadata) }}
                 {{ show_included_in(metadata) }}
