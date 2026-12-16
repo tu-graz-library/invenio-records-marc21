@@ -101,6 +101,13 @@ class MetadataField(Field):
         values = metadata.get_values("264", subf_code="b")
         if len(values) > 0:
             return "".join(values)
+        # university publications
+        university = metadata.get_value("971", ind1="5", subf_code="a")
+        faculty = metadata.get_value("971", ind1="5", subf_code="b")
+        institute = metadata.get_value("971", ind1="5", subf_code="c")
+        value = " | ".join([university, faculty, institute]) # noqa: FLY002
+        if len(value) > 0:
+            return value
         return ""
 
     def get_license(self, metadata: Marc21Metadata) -> dict[str, str]:

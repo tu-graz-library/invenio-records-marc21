@@ -17,16 +17,12 @@
     {% endif %}
 </div>
 <div class="ui grid middle aligned">
-    <div class="two column row">
-        <div class="left floated left aligned column">
-            <div class="twelve wide column">
-                {%- if metadata.publisher %}
-                    <span class="label text-muted">{{ metadata.publisher }}</span>
-                {%- endif %}
-                {%- if metadata.isbn %}
-                    <span class="label text-muted">| ISBN {{ metadata.isbn }}</span>
-                {% endif %}
-            </div>
-        </div>
+    <div class="left floated left aligned column">
+        {%- if metadata.publisher %}
+            <span class="label text-muted">{{ metadata.publisher }}</span>
+        {%- endif %}
+        {%- if metadata.isbn %}
+            <span class="label text-muted">| ISBN {{ metadata.isbn }}</span>
+        {% endif %}
     </div>
 </div>
