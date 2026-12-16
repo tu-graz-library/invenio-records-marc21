@@ -46,7 +46,7 @@ class MetadataField(Field):
             "coordinates": metadata.get_values("255", subf_code="c"),
             "scale": metadata.get_values("255", subf_code="a"),
             "series_volume": self.get_series_volume(metadata),
-            "keywords": metadata.get_values("653", subf_code="a"),
+            "keywords": self.get_keywords(metadata),
             "alternate_title": self.get_alternate_title(metadata),
         }
 
@@ -224,6 +224,12 @@ class MetadataField(Field):
         series = metadata.get_value("490", subf_code="a")
         volume = metadata.get_value("490", subf_code="v")
         return series + ", " + volume if len(volume) > 0 else series
+
+    def get_keywords(self, metadata: Marc21Metadata) -> list[str]:
+        """Get keywords."""
+        values_653 = metadata.get_values("653", subf_code="a")
+        values_689 = metadata.get_values("689", subf_code="a")
+        return values_653 + values_689
 
     def get_alternate_title(self, metadata: Marc21Metadata) -> str:
         """Get the alternate title."""
