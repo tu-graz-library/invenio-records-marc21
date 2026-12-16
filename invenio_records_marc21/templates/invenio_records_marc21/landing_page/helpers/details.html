@@ -3,27 +3,18 @@
   SPDX-License-Identifier: MIT
 #}
 {%- from "invenio_records_marc21/landing_page/macros/detail.html" import show_license, show_youtube, show_terms_of_use, show_included_in, show_coordinates, show_series, show_keywords, show_alternate_title, show_notes %}
-<h2 class="ui medium top attached header mt-0">{{ _("Additional Bibliographic Data") }}</h2>
-<div id="export-record"
+<h2 class="ui medium top attached header mt-0">{{ _("Details") }}</h2>
+<div id="record-details"
      class="ui segment bottom attached exports rdm-sidebar">
-    <div class="ui accordion rel-mt-1 left">
-        <div class="title trigger" tabindex="0">
-            <i class="caret right icon" aria-hidden="true"></i>
-            <span data-open-text="{{ _("Show more details") }}"
-                  data-close-text="{{ _("Show less details") }}">{{ _("Show details") }}</span>
-        </div>
-        <div class="content">
-            <div class="ui list">
-                {{ show_license(metadata) }}
-                {{ show_coordinates(metadata) }}
-                {{ show_series(metadata) }}
-                {{ show_keywords(metadata) }}
-                {{ show_alternate_title(metadata) }}
-                {{ show_notes(metadata) }}
-                {{ show_youtube(metadata) }}
-                {{ show_terms_of_use(metadata) }}
-                {{ show_included_in(metadata) }}
-            </div>
-        </div>
+    <div class="ui list">
+        {{ show_license(metadata) }}
+        {{ show_coordinates(metadata) }}
+        {{ show_series(metadata) }}
+        {{ show_keywords(metadata) }}
+        {{ show_alternate_title(metadata) }}
+        {{ show_notes(metadata) }}
+        {{ show_youtube(metadata) }}
+        {{ show_terms_of_use(metadata) }}
+        {{ show_included_in(metadata) }}
     </div>
 </div>
