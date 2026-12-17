@@ -6,6 +6,7 @@
 import re
 
 from invenio_i18n import gettext as _
+from invenio_i18n.ext import current_i18n
 from marshmallow.fields import Field
 
 from ....records.fields.resourcetype import ResourceTypeEnum
@@ -30,7 +31,7 @@ class MetadataField(Field):
             "authors": self.get_authors(metadata),
             "titles": self.get_titles(metadata),
             "copyright": metadata.get_values("264"),
-            "content": metadata.get_values("520", subf_code="a"),
+            "content": self.get_abstract(metadata),
             "description": self.get_description(metadata),
             "notes": " | ".join(metadata.get_values("500")),
             "resource_type": self.get_resource_type(metadata),
@@ -153,6 +154,24 @@ class MetadataField(Field):
                 return field.get("u")
 
         return ""
+
+    def get_abstract(self, metadata: Marc21Metadata) -> list[str]:
+        """Get abstract(s)."""
+        values = metadata.get_values("520", subf_code="a")
+        # remove duplicates
+        unique_abstracts = list(set(values))
+
+        marc21_to_i18n: dict[str, str] = {
+            "ger:": "de",
+            "eng:": "en",
+        }
+        selected_language = str(current_i18n.locale)
+
+        for abstract in unique_abstracts:
+            if marc21_to_i18n.get(abstract[0:4], "") == selected_language:
+                return [abstract[4:]]
+
+        return unique_abstracts
 
     def get_description(self, metadata: Marc21Metadata) -> str:
         """Get descriptions."""
