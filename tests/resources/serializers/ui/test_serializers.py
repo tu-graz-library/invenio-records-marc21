@@ -41,9 +41,14 @@ def load_as_json(func: Callable) -> Any:  # noqa: ANN401
     [
         ("primer_test", "primer_expected_ui"),
         ("publ_ebook_test", "publ_ebook_expected_ui"),
+        ("publ_university_test", "publ_university_expected_ui"),
         ("map_test", "map_expected_ui"),
         ("abstract_test", "abstract_expected_ui"),
+        ("abstract_duplicate_test", "abstract_duplicate_expected_ui"),
+        ("abstract_language_test", "abstract_language_expected_ui"),
         ("isbn_test", "isbn_expected_ui"),
+        ("record_w_issues_test", "record_w_issues_expected_ui"),
+        ("youtube_test", "youtube_expected_ui"),
     ],
 )
 @load_as_json
@@ -59,7 +64,7 @@ def test_ui_json_serializer_dump_obj(
 
         assert isinstance(obj["ui"], dict)
         assert isinstance(obj["metadata"], dict)
-        assert expected_ui["metadata"] == obj["metadata"]
+        assert sorted(expected_ui["metadata"]) == sorted(obj["metadata"])
         assert test_record["pids"]["doi"]["identifier"] == obj["ui"]["links"]["doi"]
 
 

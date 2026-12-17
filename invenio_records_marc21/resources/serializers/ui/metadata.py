@@ -142,19 +142,6 @@ class MetadataField(Field):
 
         return ""
 
-    def get_publisher_doi(self, metadata: Marc21Metadata) -> str:
-        """Get youtube."""
-        _, fields = metadata.get_fields("856")
-
-        if len(fields) == 0:
-            return ""
-
-        for field in fields:
-            if field.get("a") == "publisher":
-                return field.get("u")
-
-        return ""
-
     def get_abstract(self, metadata: Marc21Metadata) -> list[str]:
         """Get abstract(s)."""
         values = metadata.get_values("520", subf_code="a")
@@ -216,7 +203,7 @@ class MetadataField(Field):
     def get_version_of_record(self, metadata: Marc21Metadata) -> str:
         """Get version of record."""
         # 787 08 $$o
-        field = metadata.get_field("787.0.8.o")
+        field = metadata.get_field("787.0.8.")
         if field:
             return f"https://doi.org/{field.get("o")}"
         return ""
