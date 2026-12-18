@@ -3,6 +3,7 @@
 
 """Marc21 Record Service."""
 
+from collections import defaultdict
 from flask_principal import Identity
 from invenio_db import db
 from invenio_rdm_records.services import RDMRecordService
@@ -15,8 +16,51 @@ from .errors import EmbargoNotLiftedError
 from .record import Marc21Metadata
 
 
+def determine_language(text: str) -> str:
+    """Determine the language - german or english - of a given text.
+
+    Language is determined based on checking for the presence of common german or english words.
+    """
+    common_german_words = ["und", "der", "die", "das", "von", "aber", "für"]
+    common_english_words = ["and", "the", "of", "but", "to", "for", "by"]
+
+    count_german_words = defaultdict(int)
+    count_english_words = defaultdict(int)
+
+    n_words_required = 3
+
+    for w in text.split():
+        word = w.lower()
+        if word in common_german_words:
+            count_german_words[word] += 1
+        if word in common_english_words:
+            count_english_words[word] += 1
+
+    if len(count_german_words) > n_words_required:
+        return "ger: "
+    if len(count_english_words) > n_words_required:
+        return "eng: "
+    return ""
+
 class Marc21RecordService(RDMRecordService):
     """Marc21 record service class."""
+
+    def _set_abstract_language(self, data: dict) -> dict:
+        metadata = data.get("metadata", {})
+        fields = metadata.get("fields", {}).get("520", [])
+
+        for field in fields:
+            if abstract := field.get("subfields",{}).get("a", ""):
+                # language available?
+                lang = abstract[0][0:4]
+                if lang in ["ger:", "eng:"]:
+                    continue
+                # get language
+                lang = determine_language(abstract[0])
+                abstract[0] = lang + abstract[0]
+
+        return metadata
+
 
     def _create_data(
         self,
@@ -54,6 +98,9 @@ class Marc21RecordService(RDMRecordService):
             if access is not None:
                 default_access["access"].update(access)
             data.update(default_access)
+
+        self._set_abstract_language(data)
+
         return data
 
     @unit_of_work()

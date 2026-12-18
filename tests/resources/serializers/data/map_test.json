@@ -1,0 +1,100 @@
+{
+    "id": "9jkx5-hx115",
+    "pid": {
+        "pk": 58,
+        "status": "R",
+        "obj_type": "rec",
+        "pid_type": "marcid"
+    },
+    "pids": {
+        "doi": {
+            "identifier": "10.5281/inveniordm.1234",
+            "provider": "datacite",
+            "client": "inveniordm"
+        }
+    },
+    "files": {
+        "enabled": true
+    },
+    "access": {
+        "files": "public",
+        "embargo": {
+            "active": false,
+            "until": null,
+            "reason": null
+        },
+        "record": "public",
+        "status": "open"
+    },
+    "metadata": {
+        "leader": "01198nam a2200397 c 4500",
+        "fields": {
+            "001": "990004519310204517",
+            "005": "20220511091822.0",
+            "007": "tu",
+            "008": "201022|2022 ||| m ||| | eng c",
+            "009": "AC11056824",
+            "100": [
+                {
+                    "ind1": "1",
+                    "ind2": "_",
+                    "subfields": {
+                        "a": ["Merian, Mathew"]
+                    }
+                }
+            ],
+            "245": [
+                {
+                    "ind1": "1",
+                    "ind2": "0",
+                    "subfields": {
+                        "a": ["Topographia Ipsumvillae"],
+                        "b": ["= Topography of Ipsumville"]
+                    }
+                }
+            ],
+            "246": [
+                {
+                    "ind1": "1",
+                    "ind2": "1",
+                    "subfields": {
+                        "a": ["Topography of Ipsumville"]
+                    }
+                }
+            ],
+            "255": [
+                {
+                    "ind1": "_",
+                    "ind2": "_",
+                    "subfields": {
+                        "a": ["1:25000"],
+                        "c": ["E 15\u00b020'38.40\" - E 15\u00b032'27.60\" / N 46\u00b059'34.80\" - N 47\u00b0 08' 34.80\""]
+                    }
+                }
+            ],
+            "260": [
+                {
+                    "ind1": "3",
+                    "ind2": "0",
+                    "subfields": {
+                        "b": ["Universitas Ipsumvillensis"]
+                    }
+                }
+            ],
+            "362": [
+                {
+                    "ind1": "0",
+                    "ind2": "_",
+                    "subfields": {
+                        "a": ["2026"]
+                    }
+                }
+            ]
+        }
+    },
+    "versions": {
+        "index": 1,
+        "is_latest": true,
+        "is_latest_draft": true
+    }
+}

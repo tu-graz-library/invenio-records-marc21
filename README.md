@@ -67,6 +67,37 @@ add the field 024 like `024.7.. $$2 doi $$a 10.0356/894-849-056 $$q tugraz-publi
 
 the doi will be created on the publish, so the 856 field will show up after publishing the record.
 
+### Record view
+
+![Record view](marc21_record_view.png)
+
+A records view consists of two major parts:
+- the page body,
+- the sidebar.
+
+#### The page body
+
+The page body consists - from top to bottom - of:
+- a header including publication date and COAR publication version information, the ressource type and its accessibility status,
+- the publication title,
+- a list of creators and contributors, including role, ORCID and affiliation if given,
+- the publisher and ISBN,
+- the publications abstract/content,
+- and a list of files attached to the record and a file previewer.
+
+#### The sidebar
+
+The sidebar comprises:
+- view and download statistics,
+- the *DOI* badge and a copy button to copy the DOI to clipboard,
+- an *Additional Bibliographic Data* section, which is by default collapsed and comprises - depending on the records metadata:
+   - the license,
+   - keywords,
+   - an alternate title,
+   - information on series and volume,
+   - map coordinates and scale,
+- an *Export* section.
+
 
 ## Tests
 

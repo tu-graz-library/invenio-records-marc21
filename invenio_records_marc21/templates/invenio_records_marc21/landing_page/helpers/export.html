@@ -1,30 +1,24 @@
 {#
-SPDX-FileCopyrightText: 2020 CERN
-SPDX-FileCopyrightText: 2020 Northwestern University.
-SPDX-FileCopyrightText: 2021 TU Wien.
-SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
-SPDX-License-Identifier: MIT
+  SPDX-FileCopyrightText: 2020 CERN
+  SPDX-FileCopyrightText: 2020 Northwestern University.
+  SPDX-FileCopyrightText: 2021 TU Wien.
+  SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
+  SPDX-License-Identifier: MIT
 #}
-
 {%- if config.get("MARC21_RECORD_EXPORTERS") -%}
-<section class="ui segment rdm-sidebar">
-  <h2 class="ui small header">{{ _('Export') }}</h2>
-
-  <div id="export-record" class="ui segment bottom attached exports rdm-sidebar">
-    {% set formats = [] %}
-
-    {%- for fmt, val in config.get("MARC21_RECORD_EXPORTERS", {}).items() -%}
-      {%- set name = val.get("name", fmt) -%}
-      {% if is_preview %}
-        {%- set export_url = url_for('invenio_records_marc21.record_export', pid_value=record.id, export_format=fmt, preview=1) -%}
-      {% else %}
-        {%- set export_url = url_for('invenio_records_marc21.record_export', pid_value=record.id, export_format=fmt) -%}
-      {% endif %}
-
-      {% set formats = formats.append({ 'name': name, 'export_url': export_url }) %}
-    {%- endfor -%}
-
-    <div id="recordExportDownload" data-formats='{{ formats | tojson }}'></div>
-  </div>
-</section>
+    <h2 class="ui medium top attached header mt-0">{{ _("Export") }}</h2>
+    <div id="export-record"
+         class="ui segment bottom attached exports rdm-sidebar">
+        {% set formats = [] %}
+        {%- for fmt, val in config.get("MARC21_RECORD_EXPORTERS", {}).items() -%}
+            {%- set name = val.get("name", fmt) -%}
+            {% if is_preview %}
+                {%- set export_url = url_for('invenio_records_marc21.record_export', pid_value=record.id, export_format=fmt, preview=1) -%}
+            {% else %}
+                {%- set export_url = url_for('invenio_records_marc21.record_export', pid_value=record.id, export_format=fmt) -%}
+            {% endif %}
+            {% set formats = formats.append({ 'name': name, 'export_url': export_url }) %}
+        {%- endfor -%}
+        <div id="recordExportDownload" data-formats='{{ formats | tojson }}'></div>
+    </div>
 {%- endif -%}

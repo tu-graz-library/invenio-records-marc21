@@ -1,0 +1,15 @@
+{#
+    SPDX-FileCopyrightText: 2026 Graz University of Technology.
+    SPDX-License-Identifier: MIT
+#}
+{% set contents = metadata.get('content') %}
+{% if contents %}
+    <section id="description"
+             class="rel-mt-2 rich-input-content"
+             aria-label="{{ _("Record description") }}">
+        <h2 id="description-heading" class="sr-only">{{ _("Description") }}</h2>
+        <div style="word-wrap: break-word;">
+            <div id="recordContentTabs" data-contents='{{ contents | tojson }}'></div>
+        </div>
+    </section>
+{% endif %}

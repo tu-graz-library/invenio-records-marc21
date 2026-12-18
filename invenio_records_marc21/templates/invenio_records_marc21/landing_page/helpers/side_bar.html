@@ -1,11 +1,15 @@
 {#
-SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
-SPDX-License-Identifier: MIT
+    SPDX-FileCopyrightText: 2021-2026 Graz University of Technology.
+    SPDX-License-Identifier: MIT
 #}
-<aside class="sixteen wide tablet five wide computer column sidebar">
-  {% if record.stats %}
+{% if record.stats %}
     {% include "invenio_records_marc21/landing_page/helpers/statistics.html" %}
-  {% endif %}
-  {% include "invenio_records_marc21/landing_page/helpers/details.html" %}
-  {% include "invenio_records_marc21/landing_page/helpers/export.html" %}
-</aside>
+{% endif %}
+{%- set doi = record.pids.get('doi', {}).get('identifier') %}
+{% if doi %}
+    <div class="ui raised card fluid">
+        <section class="ui segment rdm-sidebar">
+            {%- include "invenio_app_rdm/records/details/doi.html" %}
+        </section>
+    </div>
+{% endif %}

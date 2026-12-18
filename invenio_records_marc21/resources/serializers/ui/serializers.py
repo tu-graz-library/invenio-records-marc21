@@ -8,20 +8,22 @@ from flask_resources import BaseListSchema, JSONSerializer, MarshmallowSerialize
 from .schema import Marc21UISchema
 
 
-class Marc21UIBASESerializer(MarshmallowSerializer):
-    """UI Base serializer implementation."""
+class Marc21UIJSONSerializer(MarshmallowSerializer):
+    """UI JSON serializer implementation."""
 
-    def __init__(self):
-        """Marc21 UI Base Constructor.
-
-        :param object_key: str key dump ui specific information
-        """
+    def __init__(self) -> None:
+        """Marc21 UI JSON Constructor."""
         super().__init__(
             format_serializer_cls=JSONSerializer,
             object_schema_cls=Marc21UISchema,
             list_schema_cls=BaseListSchema,
         )
 
+    def dump_obj(self, obj: dict) -> dict:
+        """Dump the object using object schema class.
 
-class Marc21UIJSONSerializer(Marc21UIBASESerializer):
-    """UI JSON serializer implementation."""
+        Move metadata-key-value pair out of ui-key.
+        """
+        ret = self.object_schema.dump(obj)
+        ret["metadata"] = ret["ui"].pop("metadata", None)
+        return ret
